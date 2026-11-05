@@ -176,8 +176,12 @@ episodes.each_with_index do |description, index|
 
   # 4ZZZ's licence only covers streaming an episode for a couple of months,
   # and Zed Digital stops serving it after that, so an older episode gets no
-  # player rather than a broken one
-  listen = if playable.include?(number)
+  # player rather than a broken one. An episode newer than everything playable
+  # hasn't gone up yet rather than come down - the site goes out before the
+  # broadcast - so it gets the player, which starts working once Zed Digital
+  # has the file.
+  upcoming = number > (playable.max || 0)
+  listen = if playable.include?(number) || upcoming
              %(<audio controls preload="none" src="https://undead.4zzz.fm/zed-digital/ZD-#{date}-19-00.mp3"></audio>)
            else
              %(<p class="unavailable">4ZZZ can only stream an episode for a couple of months, so this one is no longer available to play.</p>)
